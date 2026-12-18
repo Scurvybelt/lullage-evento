@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/Enums/*.php';
+
+@theme {
+    --font-display: 'Belleza', 'Didot', Georgia, serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: #1a1816;
+    --color-paper: #fbf9f5;
+    --color-sage: #e4eae3;
+    --color-card: #fffefb;
+    --color-brand: #f0671a;
+    --color-brand-deep: #b5470a;
+    --color-muted: #5b5650;
+    --color-line: #d9d5cc;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        background: var(--color-paper);
+        color: var(--color-ink);
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        min-height: 100vh;
+    }
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-brand);
+        outline-offset: 2px;
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+    min-height: 44px;
+}
+
+@layer components {
+    .btn-primary {
+        @apply btn bg-ink text-paper hover:bg-brand-deep;
+    }
+    .btn-accent {
+        @apply btn bg-brand text-white hover:bg-brand-deep;
+    }
+    .btn-ghost {
+        @apply btn border border-line bg-card text-ink hover:border-ink;
+    }
+    .btn-danger {
+        @apply btn bg-red-700 text-white hover:bg-red-800;
+    }
+    .btn-sm {
+        @apply px-4 py-2 text-xs;
+        min-height: 36px;
+    }
+    .card {
+        @apply rounded-2xl border border-line bg-card p-5 shadow-sm sm:p-6;
+    }
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+    .hint {
+        @apply mt-1 text-xs text-muted;
+    }
+    .input {
+        @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+        min-height: 46px;
+    }
+    .input-error {
+        @apply border-red-600;
+    }
+    .error-text {
+        @apply mt-1 text-sm text-red-700;
+    }
+    .badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+    }
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-deep;
+    }
+}
