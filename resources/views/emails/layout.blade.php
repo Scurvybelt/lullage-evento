@@ -10,7 +10,10 @@
 <tr><td align="center">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
     <tr><td style="padding:0 4px 16px 4px;text-align:center;">
-      <span style="font-family:Belleza,Georgia,'Times New Roman',serif;font-size:28px;letter-spacing:0.18em;color:#1A1816;">LULLAGE</span>
+      <span style="display:inline-block;border:1px solid #1A1816;background:#ffffff;padding:8px 18px;text-align:center;line-height:1;">
+        <span style="display:block;font-family:Belleza,Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:0.14em;color:#1A1816;">LULLAGE</span>
+        <span style="display:block;margin-top:3px;font-family:Arial,Helvetica,sans-serif;font-size:8px;letter-spacing:0.22em;color:#1A1816;">even skin experts</span>
+      </span>
     </td></tr>
     <tr><td style="background:#FFFEFB;border:1px solid #D9D5CC;border-radius:16px;padding:32px 28px;">
       <h1 style="margin:0 0 16px 0;font-family:Belleza,Georgia,'Times New Roman',serif;font-weight:400;font-size:26px;line-height:1.25;color:#1A1816;">@yield('heading')</h1>

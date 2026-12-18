@@ -4,7 +4,7 @@
 @section('content')
     <section class="grid items-center gap-10 py-6 md:grid-cols-2 md:py-14">
         <div>
-            <p class="eyebrow">Eventos Lullage</p>
+            <p class="eyebrow">Cosmética anti-manchas · 130 años de belleza contigo</p>
             <h1 class="mt-3 text-4xl leading-tight sm:text-5xl">Vive la clase Lullage y despídete de las manchas</h1>
             <p class="mt-5 max-w-prose text-lg text-muted">
                 Nuestras clases y eventos son para quienes ya confían en Lullage. Para reservar tu lugar,
@@ -19,9 +19,11 @@
             @endif
         </div>
 
-        <div class="rounded-3xl bg-sage p-8 sm:p-10" aria-hidden="true">
-            <p class="font-display text-6xl text-brand-deep">3 pasos</p>
-            <p class="mt-2 text-muted">Así de fácil</p>
+        <div class="grid grid-cols-2 gap-3" aria-hidden="true">
+            <img src="{{ asset('images/marca/splendor.jpg') }}" alt="" class="aspect-[4/5] w-full rounded-2xl object-cover">
+            <img src="{{ asset('images/marca/solar.jpg') }}" alt="" class="mt-8 aspect-[4/5] w-full rounded-2xl object-cover">
+            <img src="{{ asset('images/marca/bella.jpg') }}" alt="" class="-mt-8 aspect-[4/5] w-full rounded-2xl object-cover">
+            <img src="{{ asset('images/marca/serums.jpg') }}" alt="" class="aspect-[4/5] w-full rounded-2xl object-cover">
         </div>
     </section>
 
@@ -32,7 +34,7 @@
             ['3', 'Recibe tu respuesta', 'Revisamos tu ticket y te escribimos con las instrucciones del evento y cómo será el show.'],
         ] as [$n, $title, $text])
             <div class="card">
-                <span class="font-display text-3xl text-brand">{{ $n }}</span>
+                <span class="font-display text-3xl text-brand-deep">{{ $n }}</span>
                 <h2 class="mt-2 text-xl">{{ $title }}</h2>
                 <p class="mt-2 text-sm text-muted">{{ $text }}</p>
             </div>

@@ -16,6 +16,8 @@
     --color-brand-deep: #b5470a;
     --color-muted: #5b5650;
     --color-line: #d9d5cc;
+    --color-lilac: #ece5f3;
+    --color-blush: #f6e7e4;
 }
 
 @layer base {

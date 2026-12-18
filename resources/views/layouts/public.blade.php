@@ -4,7 +4,7 @@
     <header class="border-b border-line bg-paper/90">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
             <a href="{{ route('home') }}" aria-label="Lullage, inicio"><x-logo /></a>
-            <span class="eyebrow hidden sm:block">Eventos</span>
+            <span class="eyebrow hidden sm:block">Cosmética anti-manchas</span>
         </div>
     </header>
 
@@ -15,10 +15,10 @@
         @yield('content')
     </main>
 
-    <footer class="mt-8 border-t border-line">
-        <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-6 text-xs text-muted sm:flex-row sm:justify-between">
-            <span>© {{ date('Y') }} Lullage. Todos los derechos reservados.</span>
-            <a href="{{ route('privacy') }}" class="underline hover:text-ink">Aviso de privacidad</a>
+    <footer class="mt-8 bg-ink text-paper">
+        <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-6 text-xs sm:flex-row sm:justify-between">
+            <span>© {{ date('Y') }} Lullage · even skin experts. Todos los derechos reservados.</span>
+            <a href="{{ route('privacy') }}" class="underline hover:text-white">Aviso de privacidad</a>
         </div>
     </footer>
 @endsection
