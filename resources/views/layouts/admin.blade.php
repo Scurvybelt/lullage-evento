@@ -2,7 +2,7 @@
 
 @section('body')
 <div class="min-h-screen">
-    <header class="border-b border-line bg-card">
+    <header class="border-b border-line bg-card print:hidden">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
             <div class="flex items-center gap-6">
                 <a href="{{ route('admin.registrations.index') }}" aria-label="Panel Lullage"><x-logo class="h-7" /></a>

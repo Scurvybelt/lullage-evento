@@ -22,7 +22,7 @@
     {{-- Columna izquierda: ticket y datos --}}
     <div class="space-y-6 lg:col-span-3">
         <section class="card" x-data="zoomViewer()" aria-labelledby="h-ticket">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 id="h-ticket" class="text-xl">Foto del ticket</h2>
                 @if ($submission)
                 <div class="flex items-center gap-1" role="group" aria-label="Zoom">
@@ -76,7 +76,8 @@
             <ol class="mt-3 space-y-3 border-l-2 border-line pl-4 text-sm">
                 @foreach ($registration->histories->reverse() as $h)
                     <li>
-                        <p class="font-medium">{{ $h->to_status->label() }} <span class="text-xs font-normal text-muted">· {{ str_replace('_', ' ', $h->action) }}</span></p>
+                        <p class="font-medium">{{ $h->to_status->label() }} </p>
+                        <p class="text-xs text-muted">{{ $h->actionLabel() }}</p>
                         <p class="text-xs text-muted">{{ $h->actor }} · {{ $h->created_at->isoFormat('D MMM YYYY, HH:mm') }}</p>
                         @if ($h->reason)<p class="mt-1 text-muted">«{{ $h->reason }}»</p>@endif
                     </li>
@@ -119,13 +120,11 @@
             @endif
 
             @if (in_array($status, [S::EnRevision, S::ListaDeEspera, S::FaltaInformacion, S::Aprobado]))
-                <div class="mt-3">
-                    <label for="reason" class="label">Motivo / mensaje para la persona</label>
-                    <textarea id="reason" x-model="reason" rows="3" maxlength="1000" class="input" placeholder="Obligatorio para corrección, rechazo y cancelación"></textarea>
-                </div>
-                <form id="act" method="POST" class="mt-4 flex flex-wrap gap-2">
+                <form id="act" method="POST" class="mt-3">
                     @csrf
-                    <input type="hidden" name="reason" :value="reason">
+                    <label for="reason" class="label">Motivo / mensaje para la persona</label>
+                    <textarea id="reason" name="reason" x-model="reason" rows="3" maxlength="1000" class="input" placeholder="Obligatorio para corrección, rechazo y cancelación"></textarea>
+                    <div class="mt-4 flex flex-wrap gap-2">
                     @if ($canApprove)
                         <button class="btn-primary" formaction="{{ route('admin.registrations.act', [$registration, 'aprobar']) }}">Aprobar</button>
                     @endif
@@ -139,6 +138,7 @@
                     @if ($status === S::Aprobado)
                         <button class="btn-danger" :disabled="!reason.trim()" formaction="{{ route('admin.registrations.act', [$registration, 'cancelar']) }}">Cancelar lugar</button>
                     @endif
+                    </div>
                 </form>
                 <p class="hint">Cada acción envía un correo a la persona. «Pedir corrección» envía una liga única de reenvío ({{ $registration->resubmitsLeft() }} reenvío(s) restante(s)).</p>
             @else

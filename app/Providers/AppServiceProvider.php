@@ -55,9 +55,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        RateLimiter::for('registro', fn (Request $r) => Limit::perHour(10)->by($r->ip()));
-        RateLimiter::for('reenvio', fn (Request $r) => Limit::perHour(10)->by($r->ip()));
+        RateLimiter::for('registro', fn (Request $r) => Limit::perHour((int) config('tickets.rate_register_per_hour'))->by($r->ip()));
+        RateLimiter::for('reenvio', fn (Request $r) => Limit::perHour((int) config('tickets.rate_register_per_hour'))->by($r->ip()));
         RateLimiter::for('estado', fn (Request $r) => Limit::perMinute(60)->by($r->ip()));
-        RateLimiter::for('login', fn (Request $r) => Limit::perMinute(5)->by($r->ip().'|'.mb_strtolower((string) $r->input('email'))));
     }
 }

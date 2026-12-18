@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 @source '../../app/Enums/*.php';
@@ -34,6 +33,15 @@
         font-weight: 400;
         letter-spacing: 0.01em;
     }
+    fieldset legend {
+        float: left;
+        width: 100%;
+        padding: 0;
+        margin-bottom: 1rem;
+    }
+    fieldset legend + * {
+        clear: both;
+    }
     :focus-visible {
         outline: 3px solid var(--color-brand);
         outline-offset: 2px;
@@ -53,7 +61,7 @@
         @apply btn bg-ink text-paper hover:bg-brand-deep;
     }
     .btn-accent {
-        @apply btn bg-brand text-white hover:bg-brand-deep;
+        @apply btn bg-brand text-ink hover:bg-brand-deep hover:text-white;
     }
     .btn-ghost {
         @apply btn border border-line bg-card text-ink hover:border-ink;

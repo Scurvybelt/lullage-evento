@@ -1,5 +1,7 @@
 @extends('layouts.admin')
-@php($isNew = ! $event->exists)
+@php
+    $isNew = ! $event->exists;
+@endphp
 @section('title', $isNew ? 'Nuevo evento' : 'Editar evento')
 @section('content')
 <a href="{{ route('admin.events.index') }}" class="text-sm text-muted underline">← Eventos</a>

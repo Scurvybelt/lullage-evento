@@ -20,7 +20,7 @@
         </div>
 
         <div class="rounded-3xl bg-sage p-8 sm:p-10" aria-hidden="true">
-            <p class="font-display text-6xl text-brand">3 pasos</p>
+            <p class="font-display text-6xl text-brand-deep">3 pasos</p>
             <p class="mt-2 text-muted">Así de fácil</p>
         </div>
     </section>

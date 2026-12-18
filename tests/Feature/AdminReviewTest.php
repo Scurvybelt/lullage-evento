@@ -54,6 +54,22 @@ class AdminReviewTest extends TestCase
         $this->get(route('admin.registrations.index'))->assertRedirect(route('admin.login'));
     }
 
+    public function test_login_blocks_after_five_failed_attempts_but_successful_logins_do_not_count(): void
+    {
+        $this->admin()->update(['password' => bcrypt('secreta-123')]);
+        for ($i = 0; $i < 8; $i++) { // los accesos correctos no consumen el límite
+            $this->post(route('admin.login.store'), ['email' => 'admin@test.example', 'password' => 'secreta-123'])->assertRedirect();
+            $this->post(route('admin.logout'));
+        }
+        for ($i = 0; $i < 5; $i++) {
+            $this->post(route('admin.login.store'), ['email' => 'admin@test.example', 'password' => 'mala'])->assertSessionHasErrors('email');
+        }
+        $res = $this->post(route('admin.login.store'), ['email' => 'admin@test.example', 'password' => 'secreta-123']);
+        $res->assertSessionHasErrors('email');
+        $this->assertStringContainsString('Demasiados intentos', session('errors')->first('email'));
+        $this->assertGuest();
+    }
+
     public function test_admin_sees_ticket_image_privately_with_filters_on_detail(): void
     {
         $r = $this->pending();

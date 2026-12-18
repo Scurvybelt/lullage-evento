@@ -27,3 +27,6 @@ Thumbs.db
 /test-results
 /playwright-report
 /storage/app/private/tickets
+/storage/e2e-private
+/e2e/fixtures
+/release

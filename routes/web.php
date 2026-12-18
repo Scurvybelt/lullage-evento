@@ -28,7 +28,7 @@ Route::get('/mantenimiento/{token}/{task}', MaintenanceController::class)->middl
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('login', [AuthController::class, 'showLogin'])->name('login');
-        Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.store');
+        Route::post('login', [AuthController::class, 'login'])->name('login.store');
     });
 
     Route::middleware(['auth', 'admin'])->group(function () {

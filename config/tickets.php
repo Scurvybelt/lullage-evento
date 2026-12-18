@@ -43,6 +43,7 @@ return [
     'sales_lookup' => env('SALES_LOOKUP', 'csv'),
 
     // Anti-spam
+    'rate_register_per_hour' => (int) env('RATE_REGISTER_PER_HOUR', 10), // registros/reenvíos por IP por hora
     'min_form_seconds' => (int) env('MIN_FORM_SECONDS', 3),
     'turnstile_site_key' => env('TURNSTILE_SITE_KEY'),
     'turnstile_secret' => env('TURNSTILE_SECRET'),

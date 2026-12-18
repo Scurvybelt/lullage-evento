@@ -81,6 +81,7 @@ class EventAdminTest extends TestCase
         $this->get('/mantenimiento/incorrecto/tareas')->assertNotFound();
         $this->get('/mantenimiento/token-de-prueba/desconocida')->assertNotFound();
         $this->get('/mantenimiento/token-de-prueba/cache')->assertOk();
+        $this->get('/mantenimiento/token-de-prueba/migrar')->assertOk()->assertSee('OK');
 
         config(['tickets.maintenance_token' => '']);
         $this->get('/mantenimiento//tareas')->assertNotFound();

@@ -21,6 +21,25 @@ class RegistrationHistory extends Model
         ];
     }
 
+    public const ACTIONS = [
+        'registro' => 'Registro recibido',
+        'verificacion' => 'Verificación automática',
+        'reenvio' => 'Corrección reenviada',
+        'aprobar' => 'Aprobado por el administrador',
+        'pedir_correccion' => 'Corrección solicitada',
+        'lista_de_espera' => 'Enviado a lista de espera',
+        'rechazar' => 'Rechazado por el administrador',
+        'cancelar' => 'Lugar cancelado',
+        'promocion_automatica' => 'Promoción automática desde la lista de espera',
+        'vencimiento' => 'Venció el plazo de reenvío',
+        'ejemplo' => 'Dato de ejemplo',
+    ];
+
+    public function actionLabel(): string
+    {
+        return self::ACTIONS[$this->action] ?? str_replace('_', ' ', $this->action);
+    }
+
     public function registration(): BelongsTo
     {
         return $this->belongsTo(Registration::class);

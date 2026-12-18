@@ -21,6 +21,7 @@ class MaintenanceController extends Controller
             'tareas' => ['schedule:run', []],
             'cola' => ['queue:work', ['--stop-when-empty' => true, '--max-time' => 40, '--tries' => 3]],
             'cache' => ['optimize:clear', []],
+            'admin' => ['db:seed', ['--class' => 'AdminSeeder', '--force' => true]], // crea el admin desde el .env
         ];
         abort_unless(isset($commands[$task]), 404);
 

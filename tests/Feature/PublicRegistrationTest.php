@@ -163,6 +163,14 @@ class PublicRegistrationTest extends TestCase
         $this->get(route('status.show', $first->access_token))->assertSeeInOrder(['Tu lugar en la lista', '1']);
     }
 
+    public function test_security_headers_and_no_cache_on_token_pages(): void
+    {
+        $r = Registration::factory()->create();
+        $res = $this->get(route('status.show', $r->access_token));
+        $res->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+        $this->assertStringContainsString('no-store', $res->headers->get('Cache-Control'));
+    }
+
     public function test_privacy_page_exists(): void
     {
         $this->get('/privacidad')->assertOk()->assertSee('Aviso de privacidad')->assertSee('ARCO');
